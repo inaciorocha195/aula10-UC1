@@ -1,17 +1,25 @@
-import pandas as pd 
-cargos = []
-salarios = []
+def operarNumeros():
+    try:
+        a = int(input('1º Número: '))
+        b = int(input('2º Número: '))
+        op = input('Digite a operação (+, -, *, /): ')
+        match op:
+            case '+':
+                resultado = a + b
+            case '-':
+                resultado = a - b
+            case '*':
+                resultado = a * b
+            case '/':
+                resultado = a / b
+            case _:
+                print('opção inválida!')
 
-qtde = int(input('Quer cadastrar quantos cargos? '))
+    except ZeroDivisionError:
+        print('Erro: Divisão por zero!')
+    else:
+        print(f'Resultado: {resultado:.2f}')
+    finally:
+        print('Operação Finalizada')
+operarNumeros()
 
-for i in range(qtde):
-    print(f'Cadastro nº {i+1}')
-    cargo = input('Cargo: ')
-    salario = float(input('Salário: '))
-    cargos.append(cargo)
-    salarios.append(salario)
-dados = {
-    'cargos':cargos, 'salarios':salarios
-}
-dados_bi = pd.DataFrame(dados)
-print(dados_bi)
